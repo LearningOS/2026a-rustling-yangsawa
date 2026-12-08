@@ -5,7 +5,6 @@
 // Execute `rustlings hint structs2` or use the `hint` watch subcommand for a
 // hint.
 
-// I AM NOT DONE
 
 #[derive(Debug)]
 struct Order {
@@ -37,6 +36,11 @@ mod tests {
     #[test]
     fn your_order() {
         let order_template = create_order_template();
+        let your_order = Order{
+            name: String::from ("Hacker in Rust"),
+            count: 1,
+            ..order_template
+        };
         // TODO: Create your own order using the update syntax and template above!
         // let your_order =
         assert_eq!(your_order.name, "Hacker in Rust");
@@ -48,3 +52,10 @@ mod tests {
         assert_eq!(your_order.count, 1);
     }
 }
+//这道题的考点是变量传递与 ..order_template的使用，只改变谁，谁不改变，赋值时的所有权处理
+/*
+① 结构体更新语法
+Order { 要改的字段, ..order_template }：只写变化的字段，其余从模板继承。等价 SPL 的 TIM_TimeBaseStructInit(&tim) 再改几个成员
+② 所有权 / Copy
+为什么 order_template 用完还能继续用——没列出的字段里，u32/bool 是 Copy，复制一份；name 你显式新建了 String，模板里那个没被搬走
+*/
